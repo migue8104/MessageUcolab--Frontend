@@ -28,8 +28,6 @@ const mobileQuery = window.matchMedia('(max-width: 760px)')
 const menuTrigger = ref(null)
 const contentElement = ref(null)
 const sidebarElement = ref(null)
-const tabLabels = { list: 'Mensajes', create: 'Crear mensaje', view: 'Consultar', translate: 'Traducir', catalog: 'Configuración', edit: 'Editar mensaje' }
-const currentModule = computed(() => isSecurityRoute ? 'Seguridad' : isParametrosRoute ? 'Parámetros' : !activeContext.value ? (store.activeOrganization ? `${store.activeOrganization.name} › Mis aplicaciones` : 'Mis organizaciones') : tabLabels[tab.value])
 const userInitial = computed(() => (store.workspaceUser?.name || store.workspaceUser?.email || 'U').slice(0, 1).toUpperCase())
 function focusContent() { contentElement.value?.focus() }
 function onViewportChange(event) { mobile.value = event.matches; sidebarOpen.value = false }
@@ -192,38 +190,35 @@ onBeforeUnmount(() => {
         <button class="mobile-menu sidebar-close icon-button" aria-label="Cerrar menú" @click="sidebarOpen = false"><AppIcon name="close" /></button>
       </div>
 
-      <p class="sidebar-label">ESPACIO DE TRABAJO</p>
+      <p class="sidebar-label">Espacio de trabajo</p>
       <nav v-if="hasAccess && (activeContext || isExternalRoute)" class="side-nav" aria-label="Navegación principal">
         <button :class="{ active: !isExternalRoute && tab === 'list' }" :aria-current="!isExternalRoute && tab === 'list' ? 'page' : undefined" @click="goTab('list')">
-          <AppIcon name="messages" />Mensajes
+          <span class="nav-icon" aria-hidden="true">M</span>Mensajes
         </button>
         <button :class="{ active: !isExternalRoute && tab === 'create' }" :aria-current="!isExternalRoute && tab === 'create' ? 'page' : undefined" @click="goTab('create')">
-          <AppIcon name="plus" />Crear mensaje
+          <span class="nav-icon" aria-hidden="true">C</span>Crear mensaje
         </button>
         <button :class="{ active: !isExternalRoute && tab === 'view' }" :aria-current="!isExternalRoute && tab === 'view' ? 'page' : undefined" @click="goTab('view')">
-          <AppIcon name="search" />Consultar
+          <span class="nav-icon" aria-hidden="true">Q</span>Consultar
         </button>
         <button :class="{ active: !isExternalRoute && tab === 'translate' }" :aria-current="!isExternalRoute && tab === 'translate' ? 'page' : undefined" @click="goTab('translate')">
-          <AppIcon name="translate" />Traducir
+          <span class="nav-icon" aria-hidden="true">T</span>Traducir
         </button>
         <button :class="{ active: !isExternalRoute && tab === 'catalog' }" :aria-current="!isExternalRoute && tab === 'catalog' ? 'page' : undefined" @click="goTab('catalog')">
-          <AppIcon name="settings" />Configuración
+          <span class="nav-icon" aria-hidden="true">F</span>Configuración
         </button>
         <button :class="{ active: isSecurityRoute }" :aria-current="isSecurityRoute ? 'page' : undefined" @click="goSecurity">
-          <AppIcon name="shield" />Seguridad
+          <span class="nav-icon" aria-hidden="true">S</span>Seguridad
         </button>
         <button :class="{ active: isParametrosRoute }" :aria-current="isParametrosRoute ? 'page' : undefined" @click="goParametros">
-          <AppIcon name="settings" />Parámetros
+          <span class="nav-icon" aria-hidden="true">P</span>Parámetros
         </button>
       </nav>
       <div v-else class="sidebar-hint"><AppIcon name="building" /><p>Selecciona una aplicación para acceder a tus mensajes.</p></div>
 
       <div class="sidebar-footer">
-        <span class="sidebar-status" :class="{ online: hasAccess }"></span>
-        <div>
-          <strong>{{ hasAccess ? 'Sesión activa' : 'Acceso pendiente' }}</strong>
-          <small>{{ activeContext ? `${activeContext.organizationName} / ${activeContext.applicationName}` : 'MessageUcoLab' }}</small>
-        </div>
+        <strong>A la Verdad, por la Fe y la Ciencia</strong>
+        <span>UCO · {{ new Date().getFullYear() }}</span>
       </div>
     </aside>
 
@@ -232,7 +227,7 @@ onBeforeUnmount(() => {
         <button ref="menuTrigger" class="mobile-menu icon-button secondary" aria-label="Abrir menú de navegación" :aria-expanded="sidebarOpen" aria-controls="workspace-sidebar" @click="sidebarOpen = !sidebarOpen"><AppIcon name="menu" /></button>
         <div class="bar-caption">
           <span>Universidad Católica de Oriente</span>
-          <strong>{{ currentModule }}</strong>
+          <strong>Plataforma institucional de servicios digitales</strong>
         </div>
         <div class="bar-actions">
           <span v-if="hasAccess" class="service-status" :class="{ warning: !!messageEventsWarning }" role="status"><i aria-hidden="true" />{{ messageEventsWarning ? 'Actualizaciones sin conexión' : 'Servicios operativos' }}</span>

@@ -8,18 +8,19 @@
  */
 :root {
   /* Texto y superficies neutras */
-  --c-texto: #17231d;
-  --c-texto-suave: #4b5a52;
+  --c-texto: #17231f;
+  --c-texto-suave: #5b6a63;
   --c-superficie: #ffffff;
-  --c-lienzo: #f5f8f6;
-  --c-borde: #d7e1dc;
+  --c-lienzo: #f4f7f4;
+  --c-borde: #dfe8e2;
   --c-borde-control: #6f8279;
-  --c-fila-hover: #edf7f3;
+  --c-fila-hover: #f6fbf7;
 
   /* Marca: el verde oscuro es el color de las acciones; el verde, el de los acentos y estados */
-  --c-primario: var(--uco-verde-oscuro);
-  --c-sobre-primario: var(--uco-sobre-verde-oscuro);
-  --c-primario-hover: #013a20;
+  --c-primario: var(--uco-verde);
+  --c-sobre-primario: #ffffff;
+  --c-primario-hover: var(--uco-verde-oscuro);
+  --c-enlace: var(--uco-verde-oscuro);
   --c-acento: var(--uco-amarillo);
   --c-sobre-acento: var(--uco-sobre-amarillo);
   --c-foco: var(--uco-verde-oscuro);
@@ -46,15 +47,61 @@
   --c-lateral-hover: #0c5634;
   --c-lateral-activo: #11693f;
 
+  /* Etiquetas de ambiente y estado en los listados: se conservan con el diseño original de la aplicación */
+  --badge-neutral: #647895;
+  --badge-neutral-fondo: #f0f4f9;
+  --badge-develop: #0866e8;
+  --badge-develop-fondo: #eaf3ff;
+  --badge-testing: #9b751c;
+  --badge-testing-fondo: #fdf7e6;
+  --badge-production: #10885b;
+  --badge-production-fondo: #e8f7f0;
+  --badge-inactivo: #cc3c4b;
+  --badge-inactivo-fondo: #fff0f1;
+
   /* Sombras y velos */
-  --c-sombra: rgb(2 68 38 / 10%);
-  --c-sombra-fuerte: rgb(2 68 38 / 28%);
-  --c-velo: rgb(2 38 22 / 62%);
+  --c-sombra: rgb(2 68 38 / 6%);
+  --c-sombra-fuerte: rgb(2 68 38 / 10%);
+  --c-velo: rgb(1 53 31 / 62%);
+
+  /* Superficies y detalles del Catálogo de Parámetros (misma línea visual) */
+  --c-verde-profundo: #01351f;
+  --c-encabezado-tabla: #edf5ee;
+  --c-control-fondo: #fbfdfb;
+  --c-boton-secundario: #f7faf7;
+  --c-boton-secundario-hover: #ecf4ed;
+  --c-texto-tabla: #3f4d45;
+  --c-borde-tarjeta-hover: #a9d6b7;
+  --c-sombra-media: rgb(2 68 38 / 10%);
+  --c-sombra-boton: rgb(0 139 80 / 20%);
+  --c-verde-fondo: rgb(0 139 80 / 3.5%);
+  --c-verde-lateral: rgb(0 139 80 / 28%);
+  --c-sombra-lateral: rgb(2 68 38 / 14%);
+  --c-blanco-barra: rgb(255 255 255 / 28%);
+  --c-amarillo-tenue: rgb(255 202 0 / 8%);
+  --c-amarillo-aro: rgb(255 202 0 / 70%);
+  --c-barra-fondo: rgb(255 255 255 / 96%);
+  --c-hero-inicio: rgb(0 139 80 / 98%);
+  --c-hero-fin: rgb(2 68 38 / 96%);
+  --c-blanco-parrafo: rgb(255 255 255 / 82%);
+  --c-anillo-foco: rgb(0 139 80 / 11%);
+  --c-amarillo-translucido: rgb(255 202 0 / 22%);
+  --c-amarillo-linea: rgb(255 202 0 / 48%);
+  --c-verde-linea: rgb(0 139 80 / 38%);
+  --c-blanco-translucido: rgb(255 255 255 / 13%);
+  --c-blanco-borde: rgb(255 255 255 / 30%);
+  --c-blanco-suave: rgb(255 255 255 / 68%);
+  --c-blanco-tenue: rgb(255 255 255 / 55%);
+  --c-blanco-texto: rgb(255 255 255 / 78%);
+  --c-blanco-division: rgb(255 255 255 / 18%);
+
+  /* Tipografía del Catálogo de Parámetros (sin fuentes externas) */
+  --fuente-app: 'Nimbus Sans L', 'Nimbus Sans Novus D OT', 'Helvetica Neue', Arial, sans-serif;
 
   /* Escala y forma */
-  --radio: 10px;
-  --radio-chico: 7px;
-  --lateral-ancho: 272px;
+  --radio: 12px;
+  --radio-chico: 6px;
+  --lateral-ancho: 286px;
 
   /* Alias que ya usan los componentes */
   --ink: var(--c-texto);

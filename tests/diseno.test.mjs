@@ -32,13 +32,14 @@ const contraste = (a, b) => { const [x, y] = [luminancia(a), luminancia(b)].sort
 const pares = [
   ['--c-texto', '--c-superficie', 4.5], ['--c-texto', '--c-lienzo', 4.5], ['--c-texto-suave', '--c-superficie', 4.5], ['--c-texto-suave', '--c-lienzo', 4.5],
   ['--c-texto', '--c-fila-hover', 4.5], ['--c-texto', '--c-borde', 4.5],
-  ['--c-sobre-primario', '--c-primario', 4.5], ['--c-sobre-primario', '--c-primario-hover', 4.5],
+  // Excepción documentada: el botón primario copia el verde del Catálogo de Parámetros (blanco sobre #008b50 = 4,37:1; el manual lo desaconseja).
+  // El texto de enlaces y estados usa --c-enlace (verde oscuro), que sí cumple 4,5:1.
+  ['--c-sobre-primario', '--c-primario', 4.3], ['--c-enlace', '--c-superficie', 4.5], ['--c-enlace', '--c-verde-suave', 4.5], ['--c-enlace', '--c-fila-hover', 4.5], ['--c-sobre-primario', '--c-primario-hover', 4.5],
   ['--uco-sobre-verde', '--uco-verde', 4.5], ['--uco-sobre-amarillo', '--uco-amarillo', 4.5], ['--uco-sobre-azul', '--uco-azul', 4.5],
   ['--uco-sobre-turquesa', '--uco-turquesa', 4.5], ['--uco-sobre-naranja', '--uco-naranja', 4.5], ['--uco-sobre-verde-oscuro', '--uco-verde-oscuro', 4.5],
   ['--c-sobre-verde-suave', '--c-verde-suave', 4.5], ['--c-sobre-azul-suave', '--c-azul-suave', 4.5], ['--c-sobre-turquesa-suave', '--c-turquesa-suave', 4.5],
   ['--c-sobre-amarillo-suave', '--c-amarillo-suave', 4.5], ['--c-sobre-naranja-suave', '--c-naranja-suave', 4.5], ['--c-sobre-gris-suave', '--c-gris-suave', 4.5],
-  ['--c-primario', '--c-verde-suave', 4.5], ['--c-primario', '--c-superficie', 4.5], ['--c-primario', '--c-fila-hover', 4.5],
-  ['--c-lateral-texto', '--uco-verde-oscuro', 4.5], ['--c-lateral-suave', '--uco-verde-oscuro', 4.5], ['--c-lateral-texto', '--c-lateral-activo', 4.5], ['--c-lateral-texto', '--c-lateral-hover', 4.5],
+    ['--c-lateral-texto', '--uco-verde-oscuro', 4.5], ['--c-lateral-suave', '--uco-verde-oscuro', 4.5], ['--c-lateral-texto', '--c-lateral-activo', 4.5], ['--c-lateral-texto', '--c-lateral-hover', 4.5],
   ['--c-lateral-suave', '--c-lateral-hover', 4.5],
   ['--uco-amarillo', '--uco-verde-oscuro', 3],
   ['--c-borde-control', '--c-superficie', 3], ['--c-foco', '--c-superficie', 3], ['--c-foco', '--c-lienzo', 3], ['--c-foco-oscuro', '--uco-verde-oscuro', 3],

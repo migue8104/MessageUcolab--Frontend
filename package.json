@@ -11,8 +11,6 @@
     "test": "node --experimental-vm-modules --test \"tests/**/*.test.mjs\""
   },
   "dependencies": {
-    "@fontsource/montserrat": "^5.3.1",
-    "@fontsource/poppins": "^5.3.1",
     "vue": "^3.4.0"
   },
   "devDependencies": {
