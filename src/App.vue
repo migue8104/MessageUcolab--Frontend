@@ -15,6 +15,7 @@ import ViewMessage from './components/ViewMessage.vue'
 import SecurityAdministrationPage from './components/security.vue'
 import ParametrosAdministrationPage from './components/parametros.vue'
 import AppIcon from './components/ui/AppIcon.vue'
+import BrandLogo from './components/ui/BrandLogo.vue'
 
 const currentPath = window.location.pathname.replace(/\/+$/, '')
 const isSecurityRoute = currentPath === '/seguridad'
@@ -25,10 +26,12 @@ const sidebarOpen = ref(false)
 const mobile = ref(window.matchMedia('(max-width: 760px)').matches)
 const mobileQuery = window.matchMedia('(max-width: 760px)')
 const menuTrigger = ref(null)
+const contentElement = ref(null)
 const sidebarElement = ref(null)
 const tabLabels = { list: 'Mensajes', create: 'Crear mensaje', view: 'Consultar', translate: 'Traducir', catalog: 'Configuración', edit: 'Editar mensaje' }
 const currentModule = computed(() => isSecurityRoute ? 'Seguridad' : isParametrosRoute ? 'Parámetros' : !activeContext.value ? (store.activeOrganization ? `${store.activeOrganization.name} › Mis aplicaciones` : 'Mis organizaciones') : tabLabels[tab.value])
 const userInitial = computed(() => (store.workspaceUser?.name || store.workspaceUser?.email || 'U').slice(0, 1).toUpperCase())
+function focusContent() { contentElement.value?.focus() }
 function onViewportChange(event) { mobile.value = event.matches; sidebarOpen.value = false }
 
 watch(sidebarOpen, async (open) => {
@@ -54,6 +57,8 @@ const sseConnectionKey = computed(
 )
 let messageEventService = null
 const messageEventsWarning = computed(() => {
+  // Sin una aplicación elegida todavía no hay canal de actualizaciones que vigilar.
+  if (!store.activeContext?.applicationId) return ''
   if (store.messageEventsStatus === 'forbidden') {
     return 'La actualización automática está bloqueada. Solicita revisar el permiso GET /messageucolab/v1/messages/events en seguridad.'
   }
@@ -173,13 +178,16 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="app-shell" @keydown.esc="sidebarOpen = false">
+    <a class="skip-link" href="#contenido-principal" @click.prevent="focusContent">Saltar al contenido</a>
     <button v-if="sidebarOpen && mobile" class="sidebar-scrim" tabindex="-1" aria-label="Cerrar menú" @click="sidebarOpen = false"></button>
     <aside id="workspace-sidebar" ref="sidebarElement" class="sidebar business-ui" :class="{ 'is-open': sidebarOpen }" :inert="navigationLoading || (mobile && !sidebarOpen)" @keydown.tab="onSidebarTab">
       <div class="brand-lockup">
-        <span class="brand-mark" aria-hidden="true">M</span>
-        <div>
-          <strong>Message<span>UcoLab</span></strong>
-          <small>GESTIÓN DE MENSAJES</small>
+        <BrandLogo />
+        <div class="brand-product">
+          <div>
+            <strong>MessageUcoLab</strong>
+            <small>Gestión institucional de mensajes</small>
+          </div>
         </div>
         <button class="mobile-menu sidebar-close icon-button" aria-label="Cerrar menú" @click="sidebarOpen = false"><AppIcon name="close" /></button>
       </div>
@@ -223,10 +231,11 @@ onBeforeUnmount(() => {
       <header class="bar business-ui" :inert="navigationLoading">
         <button ref="menuTrigger" class="mobile-menu icon-button secondary" aria-label="Abrir menú de navegación" :aria-expanded="sidebarOpen" aria-controls="workspace-sidebar" @click="sidebarOpen = !sidebarOpen"><AppIcon name="menu" /></button>
         <div class="bar-caption">
-          <span>PLATAFORMA</span>
+          <span>Universidad Católica de Oriente</span>
           <strong>{{ currentModule }}</strong>
         </div>
         <div class="bar-actions">
+          <span v-if="hasAccess" class="service-status" :class="{ warning: !!messageEventsWarning }" role="status"><i aria-hidden="true" />{{ messageEventsWarning ? 'Actualizaciones sin conexión' : 'Servicios operativos' }}</span>
           <button v-if="hasAccess" class="ctx-pill" title="Cambiar organización o aplicación" aria-label="Cambiar organización o aplicación" @click="onChangeContext"><AppIcon name="building" :size="15" /><span>{{ activeContext ? `${activeContext.organizationName} / ${activeContext.applicationName}` : store.activeOrganization?.name || 'Mis organizaciones' }}</span><AppIcon name="down" :size="13" /></button>
           <details v-if="hasAccess" class="user-menu">
             <summary><span class="user-avatar">{{ userInitial }}</span><span class="user-greeting">{{ store.workspaceUser?.name ? `Bienvenido, ${store.workspaceUser.name}` : 'Bienvenido' }}</span><AppIcon name="down" :size="13" /></summary>
@@ -240,7 +249,7 @@ onBeforeUnmount(() => {
         </div>
       </header>
 
-      <main class="workspace" :class="{ 'business-ui': !isExternalRoute }" :inert="!hasAccess || navigationLoading">
+      <main id="contenido-principal" ref="contentElement" tabindex="-1" class="workspace" :class="{ 'business-ui': !isExternalRoute }" :inert="!hasAccess || navigationLoading">
         <p v-if="navigationError" class="alert error" role="alert">{{ navigationError }}</p>
         <SecurityAdministrationPage v-if="isSecurityRoute && sessionRecovery.status === 'idle'" />
         <ParametrosAdministrationPage v-else-if="isParametrosRoute && sessionRecovery.status === 'idle'" />

@@ -61,8 +61,7 @@ onBeforeUnmount(() => {
 }
 
 .session-dialog::backdrop {
-  background: rgb(5 20 43 / 55%);
-  backdrop-filter: blur(3px);
+  background: var(--c-velo);
 }
 
 .session-dialog-icon {

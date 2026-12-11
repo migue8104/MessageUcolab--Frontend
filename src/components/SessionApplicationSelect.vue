@@ -148,6 +148,11 @@ function back() {
 </script>
 
 <template>
+  <div class="hero business-ui">
+    <p class="hero-kicker">Universidad Católica de Oriente · UCO</p>
+    <h2>Mensajes institucionales</h2>
+    <p>Administra los mensajes que muestran las aplicaciones de la Universidad: un solo lugar para crearlos, traducirlos e importarlos por organización, aplicación y ambiente.</p>
+  </div>
   <section class="card workspace-card" :aria-busy="busy || store.contextsLoading">
     <div class="workspace-heading"><button v-if="store.activeOrganization" class="icon-button soft" aria-label="Volver a mis organizaciones" :disabled="busy" @click="back"><AppIcon name="back" /></button><PageHeader :title="store.activeOrganization ? 'Mis aplicaciones' : 'Mis organizaciones'" :description="store.activeOrganization ? `Gestiona las aplicaciones de la organización ${store.activeOrganization.name}.` : 'Gestiona tus organizaciones y accede a sus aplicaciones.'"><template #meta><span v-if="store.activeOrganization" class="organization-caption"><AppIcon name="building" :size="15" />{{ store.activeOrganization.name }}</span></template><button :disabled="busy || store.contextsLoading" @click="openCreate"><AppIcon name="plus" :size="17" />{{ store.activeOrganization ? 'Crear aplicación' : 'Crear organización' }}</button></PageHeader></div>
     <p v-if="store.contextsLoading" class="info" role="status">Cargando espacio de trabajo…</p>

@@ -264,7 +264,7 @@ function prev() {
 .message-selection-notice { margin: 10px 0 0; color: var(--muted); font-size: 11px; }
 .message-check-cell { width: 42px; text-align: center; }
 .message-check-cell input { vertical-align: middle; cursor: pointer; }
-.message-row-selected { background: #eef5ff; }
+.message-row-selected { background: var(--c-verde-suave); }
 .message-delete-codes { max-height: 180px; overflow-y: auto; padding-left: 24px; font-size: 12px; line-height: 1.8; overflow-wrap: anywhere; }
 .bulk-environment-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .bulk-environment-description { margin: 0 0 16px; color: var(--muted); font-size: 12px; line-height: 1.7; }

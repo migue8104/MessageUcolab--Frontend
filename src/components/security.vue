@@ -31,9 +31,10 @@ async function mountSecurityAdministration() {
     apiBaseUrl: import.meta.env.VITE_PDP_URL,
     allowApplicationLifecycleManagement: false,
     theme: {
-      accent: '#116149',
-      fontFamily: 'system-ui, sans-serif',
-      radius: '12px'
+      // Los valores salen de los tokens institucionales; no se escriben colores sueltos aquí.
+      accent: getComputedStyle(document.documentElement).getPropertyValue('--uco-verde-oscuro').trim(),
+      fontFamily: getComputedStyle(document.documentElement).getPropertyValue('--uco-fuente-texto').trim(),
+      radius: '10px'
     }
   })
 }

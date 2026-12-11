@@ -245,7 +245,7 @@ async function updateMessage() {
 
 <style scoped>
 .editor-heading .page-header { flex: 1; align-items: center; min-width: 0; }
-.edit-message-code { align-self: center; padding: 6px 9px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); background: #f8faff; font-size: 11px; font-weight: 650; overflow-wrap: anywhere; }
+.edit-message-code { align-self: center; padding: 6px 9px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); background: var(--c-lienzo); font-size: 11px; font-weight: 650; overflow-wrap: anywhere; }
 .business-ui .edit-classification-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .edit-section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
 .edit-section-heading > span, .edit-environments-help { color: var(--muted); font-size: 10px; line-height: 1.6; }

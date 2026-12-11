@@ -1,0 +1,71 @@
+/* Tema de MessageUcoLab sobre la identidad institucional.
+ *
+ * Es el ÚNICO archivo, junto con uco-tokens.css, donde puede haber colores literales: el resto de la interfaz
+ * usa estas variables. Cada superficie de color lleva el texto que cumple WCAG 2.1 AA (verificado por
+ * tests/diseno.test.mjs, que mide cada par con la fórmula de WCAG y falla ante colores sueltos).
+ *
+ * No existe rojo institucional: lo destructivo y lo que exige acción va en naranja con texto oscuro.
+ */
+:root {
+  /* Texto y superficies neutras */
+  --c-texto: #17231d;
+  --c-texto-suave: #4b5a52;
+  --c-superficie: #ffffff;
+  --c-lienzo: #f5f8f6;
+  --c-borde: #d7e1dc;
+  --c-borde-control: #6f8279;
+  --c-fila-hover: #edf7f3;
+
+  /* Marca: el verde oscuro es el color de las acciones; el verde, el de los acentos y estados */
+  --c-primario: var(--uco-verde-oscuro);
+  --c-sobre-primario: var(--uco-sobre-verde-oscuro);
+  --c-primario-hover: #013a20;
+  --c-acento: var(--uco-amarillo);
+  --c-sobre-acento: var(--uco-sobre-amarillo);
+  --c-foco: var(--uco-verde-oscuro);
+  --c-foco-oscuro: var(--uco-amarillo);
+
+  /* Superficies suaves y el texto que lleva cada una */
+  --c-verde-suave: #d6ece3;
+  --c-sobre-verde-suave: #17231d;
+  --c-azul-suave: #e8ebf1;
+  --c-sobre-azul-suave: var(--uco-azul);
+  --c-turquesa-suave: #cdf0ee;
+  --c-sobre-turquesa-suave: #17231d;
+  --c-amarillo-suave: #ffe9a3;
+  --c-sobre-amarillo-suave: #3d3000;
+  --c-borde-amarillo: #d9a900;
+  --c-naranja-suave: #ffd4a8;
+  --c-sobre-naranja-suave: #5a3100;
+  --c-gris-suave: #e3e8e5;
+  --c-sobre-gris-suave: #2b3731;
+
+  /* Texto sobre la barra lateral (verde oscuro) */
+  --c-lateral-texto: #ffffff;
+  --c-lateral-suave: #cfe3d8;
+  --c-lateral-hover: #0c5634;
+  --c-lateral-activo: #11693f;
+
+  /* Sombras y velos */
+  --c-sombra: rgb(2 68 38 / 10%);
+  --c-sombra-fuerte: rgb(2 68 38 / 28%);
+  --c-velo: rgb(2 38 22 / 62%);
+
+  /* Escala y forma */
+  --radio: 10px;
+  --radio-chico: 7px;
+  --lateral-ancho: 272px;
+
+  /* Alias que ya usan los componentes */
+  --ink: var(--c-texto);
+  --muted: var(--c-texto-suave);
+  --line: var(--c-borde);
+  --surface: var(--c-superficie);
+  --canvas: var(--c-lienzo);
+  --blue: var(--c-primario);
+  --blue-hover: var(--c-primario-hover);
+  --blue-pale: var(--c-verde-suave);
+  --navy: var(--uco-verde-oscuro);
+  --green: var(--uco-verde);
+  --red: var(--uco-naranja);
+}

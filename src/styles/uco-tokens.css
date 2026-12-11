@@ -1,0 +1,38 @@
+/* Identidad visual de la Universidad Católica de Oriente — valores institucionales.
+ *
+ * Copiar a los estilos del proyecto y referenciar desde aquí. Los valores NO se
+ * ajustan: un verde «casi» institucional aparece distinto al lado de una pieza
+ * que sí lo usa, y la diferencia no se detecta hasta que están juntas.
+ *
+ * Qué combinación de color cumple contraste está medido en `manual-de-diseno.md`.
+ * Resumen de lo que más se equivoca:
+ *   - Texto blanco sobre --uco-verde NO cumple para texto normal (4,37).
+ *     Para un botón de tamaño corriente, usar --uco-verde-oscuro.
+ *   - Texto blanco sobre --uco-naranja NO cumple en ningún tamaño (2,82).
+ *   - --uco-amarillo solo admite texto negro encima.
+ *
+ * Procedencia: lineamientos-desarrollo/institucional/tokens/
+ * Transcrito del «Manual de diseño institucional» (UCO, Área de Gestión TIC), sección 12.
+ */
+:root {
+  /* Principales */
+  --uco-verde: #008b50;
+  --uco-amarillo: #ffca00;
+  /* Complementarios */
+  --uco-azul: #1d3475;
+  --uco-verde-oscuro: #024426;
+  --uco-turquesa: #04b5ac;
+  --uco-naranja: #e28210;
+  /* Pares verificados: fondo y el texto que cumple AA encima.
+   * Usar estos en lugar de elegir el color de texto a ojo. */
+  --uco-sobre-verde: #000000;
+  --uco-sobre-verde-oscuro: #ffffff;
+  --uco-sobre-amarillo: #000000;
+  --uco-sobre-azul: #ffffff;
+  --uco-sobre-turquesa: #000000;
+  --uco-sobre-naranja: #000000;
+  /* Tipografía. Las fuentes se sirven desde el propio despliegue,
+   * nunca desde una red de distribución externa. */
+  --uco-fuente-titulos: 'Montserrat', system-ui, sans-serif;
+  --uco-fuente-texto: 'Poppins', system-ui, sans-serif;
+}
